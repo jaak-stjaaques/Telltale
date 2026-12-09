@@ -1,0 +1,12 @@
+{
+  "what": "An Aeolian harp: eight strings that nobody plucks. The wind plays them. Behind each string the air sheds whirls; when their rate meets one of the string's harmonics, the string sings it. So the weather (wind, gusts, turbulence, direction) chooses the harmonics, and the keys only tune the harp. Hold SEL to blow a gust. Four string materials (gut, steel, glass, bottle), LOCK, five tunings, puffs of wind as an ARP, a recorded weather in the motion lanes.",
+  "kinds": [
+    "synth",
+    "experimental"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/Telltale/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/fmhub-card.png",
+  "color": "#EE4E42",
+  "sounds": "presets"
+}

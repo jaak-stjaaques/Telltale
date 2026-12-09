@@ -1,0 +1,61 @@
+# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (TELLTALE)
+# boot 900, home 2600, edit (strings) 3300, edit (harp) 3700, env 4500, fx 4900, lfo 5500, arp 6600,
+# seq (tunings and motion) 13000, glo 13400, glo 2 13700
+# buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC
+# encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
+# keys: bit 0 = F3; the key is D (bit 9 = D4)
+900 shot
+1200 keys 0x200
+1400 keys 0
+1500 enc 2 5
+1550 enc 5 -10
+2600 shot
+3000 btn 6
+3300 shot
+3400 btn 6
+3700 shot
+3800 btn 4
+4000 btndown 3
+4500 shot
+4550 btnup 3
+4600 btn 2
+4900 shot
+5000 btn 5
+5100 btn 5
+5200 enc 4 10
+5500 shot
+5600 btn 10
+5700 btn 10
+6600 shot
+6700 btn 10
+6800 btn 10
+7000 btn 13
+7100 keys 0x200
+7200 keys 0
+7300 keys 0x10
+7400 keys 0
+7500 keys 0x80
+7600 keys 0
+7700 keys 0x4000
+7800 keys 0
+8000 btn 13
+8100 btn 12
+8200 btn 13
+8300 btn 8
+8400 enc 2 -14
+8700 enc 2 14
+9000 enc 2 -14
+9300 enc 2 14
+9600 enc 5 8
+9900 enc 5 -8
+10200 enc 5 12
+10500 enc 5 -12
+11700 btn 13
+11800 btn 11
+13000 shot
+13100 btn 12
+13200 btn 7
+13400 shot
+13500 btn 7
+13700 shot
+16000 end
