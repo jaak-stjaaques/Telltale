@@ -23,7 +23,7 @@ run "SMK-37 app on the host: the default script" env BOARD=smk37 sh tests/run_ho
 run "FM-1 MIDI: USB, the TRS jack, a clock, the channel" sh tests/run_host.sh tests/scripts/midi.txt
 run "SMK-37: velocity, a pad, an outer key, the pitch wheel" env BOARD=smk37 sh tests/run_host.sh tests/scripts/smk37.txt
 run "FM-1 basics: GLOBAL page, click, PLAY, a MIDI clock, bend, sustain, CC 7, all notes off" sh tests/run_host.sh tests/scripts/basics.txt
-run "the sound check: the tuning, PURE, the graces, the bag, every sound, the worst case under the limiter" python3 tests/sound_check.py
+run "the sound check: the tuning on the harmonics, the calm and a gust, every sound, the worst case under the limiter" python3 tests/sound_check.py
 run "MIDI clock sync: locked to a master for 5 minutes, no drift (kit_clock.h)" python3 tests/clock_sync_test.py
 $CC -Ifirmware/hal -Ifirmware/src -o "$OUT/backup_test" tests/backup_test.c
 run "backup over SysEx: HELLO, READ, ERASE, WRITE, DONE, the region guard (kit_backup.h)" "$OUT/backup_test"
