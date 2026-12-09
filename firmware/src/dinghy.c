@@ -509,6 +509,7 @@ static void midi_cc(uint32_t n, uint32_t v)
 
 enum { P_HOME, P_FX, P_EDIT, P_ENV, P_LFO, P_ARP, P_SEQ, P_GLO };
 static uint8_t glo_page2;
+static uint8_t page_now;                        /* (the page on screen: for RemoteFM1's knob labels, remotefm1/) */
 static const char *const part_names[2] = {"STRINGS", "HARP"};
 
 static void ui_text(uint32_t x, uint32_t y, uint32_t width, const felucca_font_t *font, const char *text, uint16_t color, int align)
@@ -1397,6 +1398,7 @@ static void app_main(void)
         fm1_led_key(BTN_SAVE, message && message == msg && now - message_at < 1500u && preset >= FACTORY);
 
         /* ---- the screen */
+        page_now = page;
         if (drawn_page == 0xFF && now - boot_started < BOOT_LOGO_MS && !b && !keys) continue;
         idle_ok = 1;
         uint8_t whole = page != drawn_page;

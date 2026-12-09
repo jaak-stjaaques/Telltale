@@ -21,5 +21,7 @@ The first TELLTALE, on Dinghy (taken from BOURDON 0.0.1's platform).
   tunings, and the motion lanes: record the weather. An LFO on WIND, DIRECTION, TENSION, BRIGHT or LOCK.
 - SPACE (a reverb) and a tempo ECHO; 8 sounds and 8 USER slots; 48 scales, PURE, CONCERT; MIDI (CC 20 wind, 21 gusts,
   22 direction, 80 a gust).
+- **RemoteFM1**: `telltale_0.0.1.rfm1`, TELLTALE built for the iPhone and iPad app (FM1VST's tools, the glue in
+  `remotefm1/`), with the knobs' names and values live.
 - The sound check: the tuning on the 4th harmonic within 5 cents, the 2nd and 3rd harmonics, silence in a calm, every
   sound, everything turned up at once under the limiter.

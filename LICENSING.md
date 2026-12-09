@@ -17,6 +17,10 @@ complete source under the same licence too.
 - The ideas it plays with belong to everyone: the Aeolian harp (Athanasius Kircher described one in 1650), the
   vortex street behind a string in the wind (Strouhal, 1878; von Kármán) and its lock-in; the Karplus-Strong /
   waveguide string; the Schroeder reverb; sailors' telltales.
+- The RemoteFM1 glue (`remotefm1/`: `core_telltale.c`, `telltale_host.c`, `core_telltale_desc.c`,
+  `core_telltale.cmake`), after FM1VST's Dinghy family glue (`core-glue/dinghy/`, `core_conductor.c`,
+  `conductor_host.c`) by Quixotic7, GPL-3.0-only; the `.rfm1` it builds also carries FM1VST's glue and the notices of
+  Emscripten's runtime (MIT: Emscripten, musl libc), which FM1VST's `fm1_add_rfm1` packs into the file.
 - The boot screen is [eight strings and a telltale in the wind](assets/telltale-boot.png) (`assets/logo.png`), drawn
   by `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
 

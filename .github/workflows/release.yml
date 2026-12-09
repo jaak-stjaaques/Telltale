@@ -101,3 +101,71 @@ jobs:
             build/telltale-[0-9]*.fwsc
             build/SHA256SUMS
           generate_release_notes: true
+
+  # The .rfm1: TELLTALE for RemoteFM1 (iPhone, iPad: https://github.com/Quixotic7/RemoteFM1IOS), the host build compiled
+  # to WebAssembly by FM1VST (https://github.com/Quixotic7/FM1VST, pinned) with this repository's glue (remotefm1/),
+  # as FM1VST's docs/RFM1.md says. Main: beside the .fwsc on the branch `build`; a tag: on the release too.
+  rfm1:
+    needs: firmware
+    runs-on: macos-15
+    permissions:
+      contents: write
+    env:
+      FM1VST_REF: 43705192adf9b882b44ff0fdf2e6d95670820b25
+    steps:
+      - name: FM1VST (the Dinghy family glue and the .rfm1 tools)
+        uses: actions/checkout@v4
+        with:
+          repository: Quixotic7/FM1VST
+          ref: ${{ env.FM1VST_REF }}
+          path: fm1vst
+
+      - name: TELLTALE where FM1VST's glue expects it (cores/telltale), its glue beside the Dinghy family's
+        uses: actions/checkout@v4
+        with:
+          path: fm1vst/cores/telltale
+
+      - run: cp fm1vst/cores/telltale/remotefm1/*.c fm1vst/cores/telltale/remotefm1/*.cmake fm1vst/core-glue/dinghy/
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 6.0.13
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: python -m pip install Pillow fonttools
+
+      - name: Build and check the .rfm1
+        working-directory: fm1vst
+        run: |
+          cmake -S . -B build -DFM1_RFM1_ONLY=ON -DFM1_PUBLIC_BUILD=OFF -DFM1_ONLY_CORES=telltale \
+                -DCR_PYTHON="$(which python)"
+          cmake --build build --target rfm1_telltale rfm1_run
+          ctest --test-dir build -R '^rfm1_telltale' --output-on-failure
+          python tools/rfm1_check.py build/rfm1/telltale-*.rfm1
+          ls -l build/rfm1/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telltale-rfm1
+          path: fm1vst/build/rfm1/telltale-*.rfm1
+          if-no-files-found: error
+
+      - name: Beside the .fwsc on the branch `build` (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git clone -q --depth 1 -b build "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" latest
+          cp fm1vst/build/rfm1/telltale-*.rfm1 latest/
+          cd latest
+          for f in telltale-*.rfm1; do mv "$f" "$(echo "$f" | sed 's/^telltale-/telltale_/')"; done
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "the .rfm1 of $GITHUB_SHA"
+          git push -q origin build
+
+      - name: On the release (tags only)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" fm1vst/build/rfm1/telltale-*.rfm1 --clobber --repo "$GITHUB_REPOSITORY"

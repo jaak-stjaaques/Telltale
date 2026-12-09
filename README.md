@@ -40,6 +40,12 @@ the wind.
 **Version 0.0.1** builds as `telltale_0.0.1.fwsc` (on the `build` branch; a tagged release: `telltale-0.0.1.fwsc`). The
 host tests and the sound check pass.
 
+**On an iPhone or iPad** ([RemoteFM1](https://github.com/Quixotic7/RemoteFM1IOS)): `telltale_0.0.1.rfm1`, on the
+`build` branch beside the `.fwsc`. Open it on the iPhone and choose RemoteFM1 (or Add firmware… on its firmware page):
+TELLTALE then runs in the app, with your FM-1 (on the RemoteFM1 firmware) or the on-screen panel as its controls, the
+knobs' names and values shown as you turn them. Nothing is installed on the FM-1. Built on GitHub by
+[FM1VST](https://github.com/Quixotic7/FM1VST)'s tools with this repository's glue (`remotefm1/`).
+
 ## Build
 
 TELLTALE builds like [Dinghy](https://github.com/zvenson/dinghy), the platform it is written on: Python 3 with Pillow,
